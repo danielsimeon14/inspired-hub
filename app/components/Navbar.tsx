@@ -8,8 +8,8 @@ export default function Navbar() {
   const pathName = usePathname();
   const navebarLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Scholarships", href: "/scholarships" },
+    { name: "About Us", href: "/about" },
+    { name: "Services", href: "/services" },
     { name: "blog", href: "/blog" },
   ].map((link) => {
     const isactive = pathName === link.href;
@@ -25,7 +25,7 @@ export default function Navbar() {
   });
 
   return (
-    <div className="flex h-fit  fixed rounded-2xl  top-0  left-0 right-0 z-50 royal  flex-col md:flex-row justify-between items-center py-2 px-4 md:px-8  mx-8 shadow-md">
+    <div className="flex h-fit md:h-20  fixed rounded-2xl  top-0  left-0 right-0 z-50 royal  flex-col md:flex-row justify-between items-center py-2 px-4 md:px-8  mx-8 shadow-md">
       <div className="flex justify-center   px-2 py-2 rounded-lg items-center text-white">
         <div className="h-15 text-white w-15 lg:h-20 lg:w-20 relative">
           <Image fill src="/logo.png" alt=" inspired hub logo" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import type { CSSProperties } from "react"; // the TypeScript type for inline styles
 
 /* ------------------------------------------------------------------
@@ -44,7 +45,7 @@ const styles: Record<string, CSSProperties> = {
   // The green section that holds everything
   hero: {
     position: "relative",
-    minHeight: "100vh",
+    height: "100vh",
     background: "#061B4B",
     color: "#FFFFFF",
     overflow: "hidden",
@@ -68,10 +69,12 @@ const styles: Record<string, CSSProperties> = {
   content: {
     position: "absolute",
     zIndex: 1, // 1 = above the canvas
+    marginTop: "80px",
   },
 
   h1: {
-    fontSize: "2.2rem",
+    fontSize: "3.5rem",
+    fontWeight: 900,
     lineHeight: 1.1,
     marginTop: "80px",
     maxWidth: "700px",
@@ -88,6 +91,8 @@ export default function NetworkHero() {
   // A "ref" is a way to grab a real HTML element after React draws it.
   const heroRef = useRef<HTMLElement>(null); // will point to the <section>
   const canvasRef = useRef<HTMLCanvasElement>(null); // will point to the <canvas>
+
+  const router = useRouter();
 
   // useEffect runs ONCE after the component appears on screen.
   // This is where we start the animation.
@@ -300,37 +305,52 @@ export default function NetworkHero() {
 
   // What appears on screen
   return (
-    <section ref={heroRef} className="rounded-xl" style={styles.hero}>
+    <section ref={heroRef} className="rounded-xl relative" style={styles.hero}>
       {/* The animated background (empty canvas that we paint on above) */}
       <canvas ref={canvasRef} style={styles.canvas} />
 
       {/* Your real content, sitting on top of the canvas */}
+
       <div
         style={styles.content}
-        className="mt-20 md:mt-32 lg:mt-38 px-4 md:px-8 lg:px-12"
+        className="mt-20 md:mt-32 lg:mt-38 px-4 text-left md:px-8 lg:px-12"
       >
-        <h1 style={styles.h1}>
-          Scholarships, Study Abroad Guidance & School Supplies for
+        {/* <aside>Inspired Hub</aside> */}
+        <h1 className=" max-w-[700px] mt-17 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-[#ffffff]">
+          Helping you navigate your{" "}
           <span className="pl-3" style={{ color: "#ff8a00" }}>
-            Students
+            academic journey
+          </span>{" "}
+          with
+          <span className="pl-3" style={{ color: "#ff8a00" }}>
+            skills and data.
           </span>
         </h1>
 
         <p className="max-w-3xl text pt-8" style={{ color: "#ffffff" }}>
-          Discover scholarship opportunities, get guidance for studying abroad,
-          and find the academic materials you need to succeed.Get academic and
-          stationary materials at affordable prices. We are committed to
-          providing you with full scholarships to study abroad and get fundings.
+          Discover scholarship opportunities, learn productivity tools for
+          academic, and find the academic materials you need to succeed. We
+          offer academic and stationary materials at affordable prices. We are
+          committed to providing you with full scholarships to study abroad and
+          get fundings.
         </p>
-        <div className="flex pt-8 flex-col md:flex-row justify-evenly  mx-auto max-w-sm items-center gap-4">
-          <button className="bg-[#0845C5] w-full text-white py-2 px-4 rounded hover:bg-blue-600">
-            Explore Scholarships
+        <div className="flex relative pt-8 flex-col md:flex-row justify-evenly  mx-auto max-w-sm items-center gap-4">
+          <button
+            onClick={() => router.push("/services")}
+            className="bg-[#0845C5] w-full text-white py-2 px-4 rounded hover:bg-blue-600"
+          >
+            Explore services
           </button>
-          <button className=" w-full border hover:text-[#061B4B] border-[#6B91E8] py-2 px-4 rounded hover:bg-gray-100">
+          <button
+            onClick={() => router.push("/about")}
+            className=" w-full border hover:text-[#061B4B] border-[#6B91E8] py-2 px-4 rounded hover:bg-gray-100"
+          >
             Learn more
           </button>
+          <div className="absolute bottom-[5%] left-[50%] w-40 h-40 rounded-full bg-[#FF8A00]/15" />
         </div>
       </div>
+      <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-[#0645D9]/30" />
     </section>
   );
 }

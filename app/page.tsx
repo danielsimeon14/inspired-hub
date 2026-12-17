@@ -1,11 +1,60 @@
 import Image from "next/image";
 import NetworkHero from "./components/NetworkHero";
 import Link from "next/link";
+import GridEffectBackground from "./components/GridEffectBackground";
+import { number } from "motion";
+import { div } from "motion/react-client";
 
+const menu = [
+  {
+    id: 1,
+    name: "Bookstore",
+    number: 500,
+    content: "Over 500 unique books available for sell and library use",
+  },
+  {
+    id: 2,
+    name: "Positive feedbacks",
+    number: 30,
+    content: "Over 20 positive feedbacks from students and parents ",
+  },
+  {
+    id: 3,
+    name: "Digital Course",
+    number: 15,
+    content: "We teach graphics, photography and productivity tools and",
+  },
+  {
+    id: 4,
+    name: "Satisfied customers",
+    number: 500,
+    content: "Over 500 students reach via our local store and socials ",
+  },
+];
 export default function Home() {
   return (
     <>
       <NetworkHero />
+      <h5 className="card font-semibold w-fit text-[#ff8a00]  px-3 py-1 rounded-full mt-6 ml-2 lg:ml-16 border">our selling point</h5>
+      <h2 className="text-center text-3xl lg:text-4xl font-bold ">Why Us </h2>
+      <section className="grid grid-cols-2 relative mx-auto max-w-3xl justify-center items-center gap-5 py-8 px-2 ">
+<div className="absolute -top-6 -right-20 rounded-full w-45 h-45 bg-[#8da9d6]/20"></div>
+        
+        {menu.map((item) => (
+          <div
+            key={item.id}
+            className="relative w-full border h-45 border-black/30 shadow-2xl rounded-2xl p-5"
+          >
+            <aside className="absolute font-semibold top-2 left-2 rounded-md text-[#8da9d6]  ">
+              {" "}
+              {item.name}
+            </aside>
+            <h3 className=" text text-2xl font-bold pt-4">{item.number}+</h3>
+            <p className=" text py-2 supportedtext ">{item.content}</p>
+          </div>
+        ))}
+      </section>
+      <GridEffectBackground />
 
       <section className="mx-auto text-center my-10 px-8 md:px-16 lg:px-20  text-[#061b4b]">
         <h2 className="text-3xl md:text-4xl max-w-2xl font-bold mb-8">
@@ -13,7 +62,7 @@ export default function Home() {
           Our concern - your <span className="text-[#ff8a00]">academic </span>
           journey
         </h2>
-        <article className="max-w-3xl mx-auto">
+        <article className="max-w-3xl mx-auto text-left">
           inspired hub exist to help you find scholarship for international
           students, international students funding opportunities, eligibility
           criteria, and application process. We are committed to providing you
@@ -23,7 +72,7 @@ export default function Home() {
         {/* cards */}
         <div
           aria-label="services we render"
-          className="flex max-w-5xl mx-auto flex-col mt-10 md:flex-row justify-center items-stretch gap-6"
+          className="flex max-w-5xl mx-auto flex-col my-10 md:flex-row justify-center items-stretch gap-6"
         >
           {/* Card 1 */}
           <div className="group bg-white border border-[#E5EAF4] shadow-lg hover:shadow-xl rounded-xl p-3 w-full max-w-[280px] min-h-[340px] overflow-hidden mx-auto transition-all duration-300 hover:-translate-y-1">
@@ -57,7 +106,7 @@ export default function Home() {
           </div>
 
           {/* Card 2 */}
-          <div className="group bg-[#061D50] border border-[#061D50] shadow-lg hover:shadow-xl rounded-xl p-3 w-full max-w-[280px] min-h-[340px] overflow-hidden mx-auto transition-all duration-300 hover:-translate-y-1">
+          <div className="group mb-8 bg-[#061D50] border border-[#061D50] shadow-lg hover:shadow-xl rounded-xl p-3 w-full max-w-[280px] min-h-[340px] overflow-hidden mx-auto transition-all duration-300 hover:-translate-y-1">
             <div className="w-full h-36 rounded-lg overflow-hidden relative">
               <Image
                 src="/masters.jpg"
@@ -111,7 +160,7 @@ export default function Home() {
 
               <Link
                 href="/about/#services"
-                className="inline-block text-sm font-semibold text-[#0645D9] underline underline-offset-4 decoration-1 hover:text-[#FF8A00] transition-colors"
+                className="inline-block text-sm font-semibold text-[rgb(6,69,217)] underline underline-offset-4 decoration-1 hover:text-[#FF8A00] transition-colors"
               >
                 Learn more →
               </Link>
@@ -121,7 +170,7 @@ export default function Home() {
 
         <Link
           href="/about/#services"
-          className="accent px-3 py-2 rounded-lg text-white font-bold"
+          className="accent px-3 py-2  rounded-lg text-white font-bold"
         >
           View all services
         </Link>

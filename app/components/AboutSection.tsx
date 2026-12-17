@@ -10,6 +10,7 @@ import {
   Lightbulb,
   Users,
 } from "lucide-react";
+import StaffShowcase from "./StaffShowCase";
 
 export default function AboutSection() {
   const services = [
@@ -164,7 +165,7 @@ export default function AboutSection() {
             </div>
           </div>
         </div>
-
+        <StaffShowcase />
         {/* WHAT WE DO */}
         <div id="services" className="scroll-mt-24">
           <div className="text-center max-w-2xl mx-auto mb-12">
