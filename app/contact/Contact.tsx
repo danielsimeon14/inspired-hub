@@ -4,7 +4,6 @@ import {
   MapPin,
   Mail,
   Phone,
-  Facebook,
   Send,
   ArrowUpRight,
   MessageCircle,
@@ -35,7 +34,7 @@ const socialLinks = [
   {
     name: "Facebook",
     description: "Follow our updates, activities and community stories.",
-    icon: Facebook,
+    icon: Globe,
     href: "https://www.facebook.com/",
   },
   {
