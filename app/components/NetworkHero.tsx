@@ -46,7 +46,7 @@ const styles: Record<string, CSSProperties> = {
   hero: {
     position: "relative",
     height: "100vh",
-    background: "#061B4B",
+    background: "#0845c5",
     color: "#FFFFFF",
     overflow: "hidden",
     padding: "24px",
@@ -305,7 +305,11 @@ export default function NetworkHero() {
 
   // What appears on screen
   return (
-    <section ref={heroRef} className="rounded-xl relative" style={styles.hero}>
+    <section
+      ref={heroRef}
+      className="rounded-xl h-max relative"
+      style={styles.hero}
+    >
       {/* The animated background (empty canvas that we paint on above) */}
       <canvas ref={canvasRef} style={styles.canvas} />
 
@@ -313,16 +317,16 @@ export default function NetworkHero() {
 
       <div
         style={styles.content}
-        className="mt-20 md:mt-32 lg:mt-38 px-4 text-left md:px-8 lg:px-12"
+        className="mt-20 md:mt-28 lg:mt-35 px-4 text-left md:px-8 lg:px-10"
       >
         {/* <aside>Inspired Hub</aside> */}
-        <h1 className=" max-w-[700px] mt-17 text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-[#ffffff]">
+        <h1 className=" max-w-[750px] mt-15 text-4xl text-wrap md:text-5xl  font-extrabold leading-tight text-[#ffffff]">
           Helping you navigate your{" "}
-          <span className="pl-3" style={{ color: "#ff8a00" }}>
+          <span className="pl-2" style={{ color: "#ff8a00" }}>
             academic journey
           </span>{" "}
           with
-          <span className="pl-3" style={{ color: "#ff8a00" }}>
+          <span className="pl-2" style={{ color: "#ff8a00" }}>
             skills and data.
           </span>
         </h1>
@@ -337,13 +341,13 @@ export default function NetworkHero() {
         <div className="flex relative pt-8 flex-col md:flex-row justify-evenly  mx-auto max-w-sm items-center gap-4">
           <button
             onClick={() => router.push("/services")}
-            className="bg-[#0845C5] w-full text-white py-2 px-4 rounded hover:bg-blue-600"
+            className="bg-[#ff8a00] w-full text-white py-2 px-4 rounded hover:bg-blue-600"
           >
             Explore services
           </button>
           <button
             onClick={() => router.push("/about")}
-            className=" w-full border hover:text-[#061B4B] border-[#6B91E8] py-2 px-4 rounded hover:bg-gray-100"
+            className=" w-full border hover:text-[#061B4B] border-[#ff8a00] py-2 px-4 rounded hover:bg-gray-100"
           >
             Learn more
           </button>

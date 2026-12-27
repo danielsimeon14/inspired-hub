@@ -35,21 +35,25 @@ export default function Home() {
   return (
     <>
       <NetworkHero />
-      <h5 className="card font-semibold w-fit text-[#ff8a00]  px-3 py-1 rounded-full mt-6 ml-2 lg:ml-16 border">our selling point</h5>
-      <h2 className="text-center text-3xl lg:text-4xl font-bold ">Why Us </h2>
+
+      <h2 className="text-center text-3xl lg:text-4xl font-bold pt-8 md:pt-10">
+        Why Us{" "}
+      </h2>
       <section className="grid grid-cols-2 relative mx-auto max-w-3xl justify-center items-center gap-5 py-8 px-2 ">
-<div className="absolute -top-6 -right-20 rounded-full w-45 h-45 bg-[#8da9d6]/20"></div>
-        
+        <div className="absolute -top-6 -right-20 rounded-full w-45 h-45 bg-[#8da9d6]/20"></div>
+
         {menu.map((item) => (
           <div
             key={item.id}
-            className="relative w-full border h-45 border-black/30 shadow-2xl rounded-2xl p-5"
+            className="relative w-full border h-45 border-[#ff8a00]/60 shadow-2xl rounded-2xl p-5"
           >
             <aside className="absolute font-semibold top-2 left-2 rounded-md text-[#8da9d6]  ">
               {" "}
               {item.name}
             </aside>
-            <h3 className=" text text-2xl font-bold pt-4">{item.number}+</h3>
+            <h3 className=" text-[#ff8a00] text-2xl font-bold pt-4">
+              {item.number}+
+            </h3>
             <p className=" text py-2 supportedtext ">{item.content}</p>
           </div>
         ))}
@@ -89,11 +93,11 @@ export default function Home() {
             <div className="px-2 pt-5 pb-3 text-left">
               <span className="block w-9 h-1 bg-[#FF8A00] rounded-full mb-3" />
               <h3 className="text-lg text-[#061D50] font-bold mb-2">
-                Finding scholarships
+                Finding Right materials
               </h3>
               <p className="text-sm text-[#53627D] leading-relaxed mb-5">
-                We research, find and provide support on every step of your
-                scholarship journey.
+                We research, find and provide support to students seeking right
+                materials and counselling.
               </p>
 
               <Link
@@ -123,8 +127,8 @@ export default function Home() {
                 International study guidance
               </h3>
               <p className="text-sm text-white/75 leading-relaxed mb-5">
-                Get guidance on admission requirements, applications and
-                studying abroad.
+                Get guidance on scholarships, admission requirements,
+                applications and study guide.
               </p>
 
               <Link
@@ -159,7 +163,7 @@ export default function Home() {
               </p>
 
               <Link
-                href="/about/#services"
+                href="/about"
                 className="inline-block text-sm font-semibold text-[rgb(6,69,217)] underline underline-offset-4 decoration-1 hover:text-[#FF8A00] transition-colors"
               >
                 Learn more →
@@ -169,7 +173,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/about/#services"
+          href="/services"
           className="accent px-3 py-2  rounded-lg text-white font-bold"
         >
           View all services
