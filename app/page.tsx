@@ -4,6 +4,7 @@ import Link from "next/link";
 import GridEffectBackground from "./components/GridEffectBackground";
 import { number } from "motion";
 import { div } from "motion/react-client";
+import CommunitySection from "./components/CommunitySection";
 
 const menu = [
   {
@@ -33,7 +34,7 @@ const menu = [
 ];
 export default function Home() {
   return (
-    <>
+    <div className="relative overflow-hidden">
       <NetworkHero />
 
       <h2 className="text-center text-3xl lg:text-4xl font-bold pt-8 md:pt-10">
@@ -59,6 +60,8 @@ export default function Home() {
         ))}
       </section>
       <GridEffectBackground />
+      <CommunitySection />
+      {/* work on here */}
 
       <section className="mx-auto text-center my-10 px-8 md:px-16 lg:px-20  text-[#061b4b]">
         <h2 className="text-3xl md:text-4xl max-w-2xl font-bold mb-8">
@@ -179,6 +182,6 @@ export default function Home() {
           View all services
         </Link>
       </section>
-    </>
+    </div>
   );
 }

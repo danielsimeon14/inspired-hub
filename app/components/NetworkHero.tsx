@@ -307,7 +307,7 @@ export default function NetworkHero() {
   return (
     <section
       ref={heroRef}
-      className="rounded-xl h-max relative"
+      className="rounded-xl min-h-full relative contain-content  "
       style={styles.hero}
     >
       {/* The animated background (empty canvas that we paint on above) */}
@@ -320,7 +320,7 @@ export default function NetworkHero() {
         className="mt-20 md:mt-28 lg:mt-35 px-4 text-left md:px-8 lg:px-10"
       >
         {/* <aside>Inspired Hub</aside> */}
-        <h1 className=" max-w-[750px] mt-15 text-4xl text-wrap md:text-5xl  font-extrabold leading-tight text-[#ffffff]">
+        <h1 className=" max-w-[750px] mt-10 md:mt-15 text-4xl text-wrap md:text-5xl  font-extrabold leading-tight text-[#ffffff]">
           Helping you navigate your{" "}
           <span className="pl-2" style={{ color: "#ff8a00" }}>
             academic journey
